@@ -240,7 +240,7 @@ const seasons = [
 
 const activities = [
     // { start: '12-06', end: '02-10', activity_sl: 'sadovnjak počiva', activity_en: 'the orchard is resting' },
-    { start: '12-06', end: '02-10', activity_sl: 'zorijo breskve, slive, renklode, mirabele, fige vendimke, jabolka in grozdje', activity_en: 'peach, plum, damson, mirabelle, late fig, apple and grape picking season' },
+    { start: '12-06', end: '02-10', activity_sl: 'sadovnjak počiva', activity_en: 'the orchard is resting' },
     { start: '02-11', end: '02-14', activity_sl: 'zimska rez', activity_en: 'winter pruning' },
     { start: '02-15', end: '02-24', activity_sl: 'zimska rez, cepljenje novo najdenih sort', activity_en: 'winter pruning, grafting of newly found varieties' },
     { start: '02-25', end: '02-27', activity_sl: 'zimska rez, cepljenje novo najdenih sort, cvetijo mandlji', activity_en: 'winter pruning, grafting of newly found varieties, almonds are blooming' },
