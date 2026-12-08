@@ -267,6 +267,7 @@ const activities = [
     { start: '05-29', end: '06-05', activity_sl: 'cveti trta, zorijo češnje', activity_en: 'grapes are blooming, cherry picking season' },
     { start: '06-06', end: '06-14', activity_sl: 'zorijo češnje', activity_en: 'cherry picking season' },
     { start: '06-15', end: '06-20', activity_sl: 'zorijo češnje in breskve', activity_en: 'cherry and peach picking season' },
+    { start: '06-21', end: '06-25', activity_sl: 'zorijo češnje, breskve in marelice', activity_en: 'cherry, peach and apricot picking season' },
     { start: '06-26', end: '07-08', activity_sl: 'zorijo breskve, marelice, zgodnje hruške in fige cvetonke', activity_en: 'peach, apricot, early pear and early fig picking season' },
     { start: '07-09', end: '08-15', activity_sl: 'zorijo breskve, zgodnje hruške, slive, renklode in mirabele', activity_en: 'peach, early pear, plum, damson and mirabelle picking season' },
     { start: '08-16', end: '08-20', activity_sl: 'zorijo breskve, slive, renklode, mirabele, fige vendimke in jabolka', activity_en: 'peach, plum, damson, mirabelle, late fig and apple picking season' },
