@@ -101,7 +101,6 @@ async function loadNextBatch() {
     if (batch.length === 0) {
         reachedEnd = true;
         isLoading = false;
-        requestAnimationFrame(handleScroll);
         return;
     }
 
@@ -111,6 +110,7 @@ async function loadNextBatch() {
 
     if (loadedCount >= allImages.length) reachedEnd = true;
     isLoading = false;
+    requestAnimationFrame(handleScroll);
 }
 
 // ------------------------------------
@@ -291,7 +291,8 @@ function isTodayInRange(start, end) {
     const today = new Date();
     const s = parseMonthDay(start);
     const e = parseMonthDay(end);
-    if (e < s) return today >= s || today <= e; // winter across years
+    e.setHours(23, 59, 59, 999);
+    if (e < s) return today >= s || today <= e; 
     return today >= s && today <= e;
 }
 function getCurrentSeason() {
