@@ -10,21 +10,32 @@ let loadedCount = 0;  // images displayed
 let reachedEnd = false;
 let isLoading = false;
 
+
 // ------------------------------------
 // FETCH ALL BLOCKS
 // ------------------------------------
 async function fetchAllBlocks() {
+    const blocks = [];
+    let page = 1;
     try {
-        const response = await fetch(
-            `https://api.are.na/v2/channels/sadovnjak-garden-web/contents?per=150`,
-            { method: 'GET', headers: { 'Cache-Control': 'no-cache' } }
-        );
-        const data = await response.json();
-        return data.contents || [];
+        while (page) {
+            const response = await fetch(
+                `https://api.are.na/v3/channels/sadovnjak-garden-web/contents?per=100&page=${page}&sort=position_asc`
+            );
+            if (!response.ok) throw new Error(`Are.na returned ${response.status}`);
+            const json = await response.json();
+            blocks.push(...json.data);
+            page = json.meta.has_more_pages ? json.meta.next_page : null;
+        }
     } catch (err) {
         console.error("Fetch error:", err);
-        return [];
     }
+    return blocks;
+}
+
+function imageUrl(block) {
+    const image = block.image;
+    return image?.medium?.src || image?.large?.src || image?.src;
 }
 
 // ------------------------------------
@@ -47,7 +58,7 @@ async function init() {
     if (!blocks || blocks.length === 0) return;
 
     // --- Footer text blocks ---
-    const textBlocks = blocks.filter(b => b.class === "Text");
+    const textBlocks = blocks.filter(b => b.type === "Text");
     if (textBlocks.length >= 2) {
         const footer = document.querySelector('#footer');
 
@@ -56,15 +67,15 @@ async function init() {
         textA.className = "footer-text footer-text-a";
         textB.className = "footer-text footer-text-b";
 
-        textA.innerHTML = textBlocks[0].content_html || textBlocks[0].content || textBlocks[0].title;
-        textB.innerHTML = textBlocks[1].content_html || textBlocks[1].content || textBlocks[1].title;
+        textA.innerHTML = textBlocks[0].content?.html || textBlocks[0].title || "";
+        textB.innerHTML = textBlocks[1].content?.html || textBlocks[1].title || "";
 
         footer.appendChild(textA);
         footer.appendChild(textB);
     }
 
     // --- Image blocks ---
-    allImages = blocks.filter(b => b.image && b.image.display);
+    allImages = blocks.filter(b => imageUrl(b));
 
     // --- Shuffle images ---
     shuffleArray(allImages);
@@ -90,6 +101,7 @@ async function loadNextBatch() {
     if (batch.length === 0) {
         reachedEnd = true;
         isLoading = false;
+        requestAnimationFrame(handleScroll);
         return;
     }
 
@@ -169,7 +181,7 @@ function appendBlocks(newBlocks) {
 
             const img = document.createElement('img');
             img.loading = "lazy";
-            img.src = block.image.display.url;
+            img.src = imageUrl(block);
             thumb.appendChild(img);
 
             const cap = document.createElement('p');
@@ -209,7 +221,7 @@ function preloadImages(blocks) {
     const promises = blocks.map(block => {
         return new Promise(resolve => {
             const img = new Image();
-            img.src = block.image.display.url;
+            img.src = imageUrl(block);
             img.onload = resolve;
             img.onerror = resolve;
         });
